@@ -72,10 +72,11 @@
 <script src="scholar_metrics.js"></script>
 <script>
 function applyScholar(data){
-  if(!data||data.status!=='ok'){document.getElementById('gs-updated').textContent='Awaiting sync ↗';return;}
+  if(!data||!['ok','stale'].includes(data.status)){document.getElementById('gs-updated').textContent='Awaiting sync ↗';return;}
   const profile=document.getElementById('gs-profile'),updated=document.getElementById('gs-updated');
   profile.href=updated.href=data.profile_url;
   updated.textContent='Updated '+new Date(data.updated_at).toLocaleDateString('en',{year:'numeric',month:'short',day:'numeric'})+' ↗';
+  if(data.status==='stale') updated.textContent+=' · Update unavailable';
   document.getElementById('gs-citations').textContent=data.citations;
   document.getElementById('gs-hindex').textContent=data.h_index;
   document.getElementById('gs-i10index').textContent=data.i10_index;
